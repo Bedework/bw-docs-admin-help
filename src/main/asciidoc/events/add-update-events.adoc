@@ -1,0 +1,13 @@
+[[Add-update-events]]
+=== Adding and updating events.
+
+When creating a public event, assume the reader is not familiar with the context. That is, provide a full location, generally including sufficient information so the reader can locate the building as well as the room.
+
+==== Title
+The title in particular needs to be brief but clear what the event is about. Be consistent in naming events and use the same title and description from past events when possible.
+
+==== Topical Areas
+
+Topical areas allow users to find events with the public calendar filters and subscribe to a filtered view of the events.
+
+Events must be assigned at least one topical area.

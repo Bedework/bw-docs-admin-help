@@ -1,0 +1,65 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.bedework</groupId>
+    <artifactId>bedework-parent</artifactId>
+    <version>238</version>
+  </parent>
+
+  <artifactId>bw-docs-admin-help</artifactId>
+  <version>5.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>bw-docs-admin-help</name>
+
+  <description>Help for the Bedework administrative client.</description>
+  <url>https://github.com/Bedework/bw-docs-admin-help</url>
+
+  <scm>
+    <connection>scm:git:git@github.com:Bedework/bw-docs-admin-help.git</connection>
+    <developerConnection>scm:git:git@github.com:Bedework/bw-docs-admin-help.git</developerConnection>
+    <url>https://github.com/Bedework/bw-docs-admin-help</url>
+    <tag>HEAD</tag>
+  </scm>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.asciidoctor</groupId>
+        <artifactId>asciidoctor-maven-plugin</artifactId>
+      </plugin>
+
+      <plugin>
+        <artifactId>maven-resources-plugin</artifactId>
+        <groupId>org.apache.maven.plugins</groupId>
+
+        <executions>
+          <execution>
+            <id>copy-generated-asciidoc</id>
+            <phase>package</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>${project.basedir}/docs/</outputDirectory>
+              <resources>
+                <resource>
+                  <directory>${project.build.directory}/generated-docs</directory>
+                  <filtering>false</filtering>
+                  <includes>
+                    <include>index.html</include>
+                    <include>asciidoctor.css</include>
+                    <include>tocbot*/*</include>
+                    <include>docinfo/*</include>
+                  </includes>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+    </plugins>
+  </build>
+</project>
+

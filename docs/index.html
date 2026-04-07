@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.23">
+<title>Bedework Calendar System Administration</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
+<link rel="stylesheet" href="./asciidoctor.css">
+<style>
+    #tocbot a.toc-link.node-name--H1{ font-style: italic }
+    @media screen{
+        #tocbot > ul.toc-list{ margin-bottom: 0.5em; margin-left: 0.125em }
+        #tocbot ul.sectlevel0, #tocbot a.toc-link.node-name--H1 + ul{
+            padding-left: 0 }
+        #tocbot a.toc-link{ height:100% }
+        .is-collapsible{ max-height:3000px; overflow:hidden; }
+        .is-collapsed{ max-height:0 }
+        .is-active-link{ font-weight:700 }
+    }
+    @media print{
+        #tocbot a.toc-link.node-name--H4{ display:none }
+    }
+</style>
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<h1>Bedework Calendar System Administration</h1>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_managing_bedework_public_events">Managing Bedework Public Events</a></li>
+<li><a href="#_addingupdating_events">1. Adding/updating events</a>
+<ul class="sectlevel2">
+<li><a href="#Add-update-events">1.1. Adding and updating events.</a>
+<ul class="sectlevel3">
+<li><a href="#_title">1.1.1. Title</a></li>
+<li><a href="#_topical_areas">1.1.2. Topical Areas</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#_superuser_functions">2. Superuser functions</a>
+<ul class="sectlevel2">
+<li><a href="#auth-users">2.1. Public events authorised users</a>
+<ul class="sectlevel3">
+<li><a href="#_creating_a_user">2.1.1. Creating a user</a></li>
+<li><a href="#_updating_a_user">2.1.2. Updating a user</a></li>
+<li><a href="#_updating_group_membership">2.1.3. Updating group membership.</a></li>
+<li><a href="#_a_problem_to_be_resolved_later">2.1.4. A problem to be resolved later:</a></li>
+</ul>
+</li>
+<li><a href="#Add-topical-area">2.2. Adding a topical area.</a>
+<ul class="sectlevel3">
+<li><a href="#_first_create_a_category_for_the_topical_area">2.2.1. First create a category for the topical area.</a></li>
+<li><a href="#_create_a_system_alias">2.2.2. Create a system alias.</a></li>
+<li><a href="#_create_a_calendar_suite_subscription_to_the_new_alias">2.2.3. Create a calendar suite subscription to the new alias.</a></li>
+<li><a href="#_add_it_to_the_view_for_the_main_campus">2.2.4. Add it to the view for the main campus</a></li>
+</ul>
+</li>
+<li><a href="#Alias-structure-overview">2.3. Alias Structure Overview</a>
+<ul class="sectlevel3">
+<li><a href="#_system_aliasessubscriptions">2.3.1. System aliases/subscriptions</a></li>
+<li><a href="#topical-areas">2.3.2. Topical Areas</a></li>
+</ul>
+</li>
+<li><a href="#workflow">2.4. Workflow Support</a>
+<ul class="sectlevel3">
+<li><a href="#_approver_users">2.4.1. Approver users</a></li>
+<li><a href="#_creating_a_public_subscription">2.4.2. Creating a public subscription</a></li>
+<li><a href="#_mapping_locations">2.4.3. Mapping Locations</a></li>
+<li><a href="#_mapping_contacts">2.4.4. Mapping contacts</a></li>
+<li><a href="#_mapping_categories">2.4.5. Mapping categories</a></li>
+<li><a href="#_recurring_events">2.4.6. Recurring events</a></li>
+<li><a href="#_examples">2.4.7. Examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#_event_registration">3. Event Registration</a>
+<ul class="sectlevel2">
+<li><a href="#public-events-registration">3.1. Public Events Registration</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_managing_bedework_public_events">Managing Bedework Public Events</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Bedework administrative client allows authorized users to add
+and update public events.</p>
+</div>
+<div class="paragraph">
+<p>If you have not been given such a role, or assigned to an administrative group you will be unable to create or manage events.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_addingupdating_events">1. Adding/updating events</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="Add-update-events">1.1. Adding and updating events.</h3>
+<div class="paragraph">
+<p>When creating a public event, assume the reader is not familiar with the context. That is, provide a full location, generally including sufficient information so the reader can locate the building as well as the room.</p>
+</div>
+<div class="sect3">
+<h4 id="_title">1.1.1. Title</h4>
+<div class="paragraph">
+<p>The title in particular needs to be brief but clear what the event is about. Be consistent in naming events and use the same title and description from past events when possible.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_topical_areas">1.1.2. Topical Areas</h4>
+<div class="paragraph">
+<p>Topical areas allow users to find events with the public calendar filters and subscribe to a filtered view of the events.</p>
+</div>
+<div class="paragraph">
+<p>Events must be assigned at least one topical area.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_superuser_functions">2. Superuser functions</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="auth-users">2.1. Public events authorised users</h3>
+<div class="paragraph">
+<p>These are users with rights to create events, perhaps publish them and possibly have access to calendar suite setup.</p>
+</div>
+<div class="paragraph">
+<p>A user must have one or more roles and be the member of at least one group to have any administrative capabilities.</p>
+</div>
+<div class="paragraph">
+<p>The current roles are:</p>
+</div>
+<div class="hdlist">
+<table>
+<tr>
+<td class="hdlist1">
+Non-approver
+</td>
+<td class="hdlist2">
+<p>A user who can add events which need to be approved before they are published.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Approver
+</td>
+<td class="hdlist2">
+<p>A user who can edit and approve/publish events added by non-approvers.</p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+Super-user
+</td>
+<td class="hdlist2">
+<p>This role should be restricted to a very
+few users. It allows the user to update organizational aspects of the system and assign roles and groups to other users.</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>See <a href="#workflow">Workflow Support</a> for further details on how some of these roles are used.</p>
+</div>
+<div class="sect3">
+<h4 id="_creating_a_user">2.1.1. Creating a user</h4>
+<div class="paragraph">
+<p>Go to the "Users" tab and click on "Manage Admin Roles".</p>
+</div>
+<div class="paragraph">
+<p>If the user does not appear in the list then type the account into the box labeled "Edit admin roles by userid" and hit enter.</p>
+</div>
+<div class="paragraph">
+<p>All users with the ability to create events must have the "Public Events" flag set.</p>
+</div>
+<div class="paragraph">
+<p>The "Content Admin" flag does nothing at present - ignore.</p>
+</div>
+<div class="paragraph">
+<p>Users who may create and publish must have the "Approver" flag set.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_updating_a_user">2.1.2. Updating a user</h4>
+<div class="paragraph">
+<p>Go to the same location, "Users" &#8594; "Manage Admin Roles", locate the user in the list and click on the "edit" link.</p>
+</div>
+<div class="paragraph">
+<p>Flags may be set or unset from there.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_updating_group_membership">2.1.3. Updating group membership.</h4>
+<div class="paragraph">
+<p>Until the user is added to a group or groups they cannot create events. Each calendar suite will have one or more groups associated with it. Typically, there is an admin group associated directly with the suite and a submission group which is a member of the admin group.</p>
+</div>
+<div class="paragraph">
+<p>Approvers are typically added to the admin group and event creators get added to the submission group.</p>
+</div>
+<div class="paragraph">
+<p>To add a user or group click on "Users" then "Manage Admin Groups".</p>
+</div>
+<div class="paragraph">
+<p>Find the group to update and click on the "membership" link.</p>
+</div>
+<div class="paragraph">
+<p>To add a user enter their account in the "Add member" box, ensure "User" is selected then press the "Add" button.</p>
+</div>
+<div class="paragraph">
+<p>To add a group ensure "Group" is selected.</p>
+</div>
+<div class="paragraph">
+<p>To remove a group member, click on the trash icon next to the account.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_a_problem_to_be_resolved_later">2.1.4. A problem to be resolved later:</h4>
+<div class="paragraph">
+<p>Note that the rights of the users are attached to their auth user entry. So a user is always an approver whatever groups they are in.</p>
+</div>
+<div class="paragraph">
+<p>There is no provision for a user being an approver in one group and an event creator in another. At some point we may move the rights to the associated groups so that approval rights will come about because of group membership.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="Add-topical-area">2.2. Adding a topical area.</h3>
+<div class="sect3">
+<h4 id="_first_create_a_category_for_the_topical_area">2.2.1. First create a category for the topical area.</h4>
+<div class="paragraph">
+<p>Or categories if necessary. The normal case is to filter and categorise with the same category.</p>
+</div>
+<div class="paragraph">
+<p>Go to <strong>System</strong> &#8594; <strong>Manage-categories</strong> and add any required new category or categories.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_create_a_system_alias">2.2.2. Create a system alias.</h4>
+<div class="paragraph">
+<p>Go to <strong>System</strong> &#8594; <strong>Manage calendars &amp; folders</strong> and determine where in the hierarchy you want the topical area to appear. Usually under <strong>aliases</strong>.</p>
+</div>
+<div class="paragraph">
+<p>If you want to group aliases together first create a folder then
+create the aliases inside that folder</p>
+</div>
+<div class="paragraph">
+<p><strong>Create a new system folder</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Click the "+" on the folder in which you want to create the new subscription/alias</p>
+</li>
+<li>
+<p>set the system name</p>
+</li>
+<li>
+<p>display name</p>
+</li>
+<li>
+<p>description</p>
+</li>
+<li>
+<p>set the category or categories for auto-tagging and filtering</p>
+</li>
+<li>
+<p>select "Subscription".</p>
+</li>
+<li>
+<p>Set the url to bwcal:///public/cals/MainCal</p>
+</li>
+<li>
+<p>ensure all other fields are blank and add the alias.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Create a new system subscription</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Click the "+" on the folder in which you want to create the new subscription/alias</p>
+</li>
+<li>
+<p>set the system name</p>
+</li>
+<li>
+<p>display name</p>
+</li>
+<li>
+<p>description</p>
+</li>
+<li>
+<p>set the category or categories for auto-tagging and filtering</p>
+</li>
+<li>
+<p>select "Subscription".</p>
+</li>
+<li>
+<p>Set the url to bwcal:///public/cals/MainCal</p>
+</li>
+<li>
+<p>ensure all other fields are blank and add the alias.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>You may need to refresh the display to see the new alias.</p>
+</div>
+<div class="paragraph">
+<p>Using system aliases in this way ensures consistency in categorisation.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_create_a_calendar_suite_subscription_to_the_new_alias">2.2.3. Create a calendar suite subscription to the new alias.</h4>
+<div class="paragraph">
+<p>Switch to the appropriate group then the <strong>Calendar Suite</strong> tab.</p>
+</div>
+<div class="paragraph">
+<p>If the new alias is in a folder it may already be available.</p>
+</div>
+<div class="paragraph">
+<p>Otherwise</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Select <strong>Manage Subscriptions</strong></p>
+</li>
+<li>
+<p>Click <strong>+</strong> on the top level folder (named the same as the suite)</p>
+</li>
+<li>
+<p>Set the names - probably the same as the alias</p>
+</li>
+<li>
+<p>Add any extra filtering - note a default category will be added for the suite so normally no action is required on categories</p>
+</li>
+<li>
+<p>Ensure the type is <strong>Public alias</strong></p>
+</li>
+<li>
+<p>Click <strong>Select a public calendar or folder</strong></p>
+</li>
+<li>
+<p>Click on the new alias</p>
+</li>
+<li>
+<p><strong>Add</strong></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Now go to <strong>Main Menu</strong> &#8594; <strong>Add Event</strong> and ensure the topical area is visible.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_add_it_to_the_view_for_the_main_campus">2.2.4. Add it to the view for the main campus</h4>
+<div class="paragraph">
+<p>The above needs to be done for the main campus calendar suite. Then</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>go to the <strong>Calendar Suite</strong> tab.</p>
+</li>
+<li>
+<p>Select <strong>Manage views</strong></p>
+</li>
+<li>
+<p>Select the appropriate view</p>
+</li>
+<li>
+<p>Add the new topical area</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Currently, it appears a restart is needed for it to appear (or a long wait). I&#8217;ll try to add a flush to fix this.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="Alias-structure-overview">2.3. Alias Structure Overview</h3>
+<div class="paragraph">
+<p>The "system" tab provides access to the calendars and folders
+view. This looks like a file system structure with a hierarchy
+of folders (or collections) rooted under the folder "public".</p>
+</div>
+<div class="paragraph">
+<p>There will be at least the following at the next level:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>aliases</strong> holds a number of system aliases or folders.
+Aliases will generally reference the main calendar collection
+with the url "bwcal:///public/cals/MainCal".</p>
+</li>
+<li>
+<p><strong>cals</strong> contains the public calendar collections. If your
+system has no incoming feeds then only the single collection
+"MainCal" may be present. MainCal contains all the public
+events created with the admin client.</p>
+</li>
+<li>
+<p><strong>unbrowsable</strong> is used to hide special calendar collections
+used for the workflow feature and the submission client.</p>
+</li>
+</ul>
+</div>
+<div class="sect3">
+<h4 id="_system_aliasessubscriptions">2.3.1. System aliases/subscriptions</h4>
+<div class="paragraph">
+<p>These normally have one or more categories applied for
+input and output - usually the same category. The categories
+are applied when <a href="#topical-areas">Topical Areas</a> are applied when adding
+or updating events.</p>
+</div>
+<div class="paragraph">
+<p>When an alias/subscription is selected in the public client
+(or referenced by a virtual path in feed urls) then the
+category is used as a filter.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="topical-areas">2.3.2. Topical Areas</h4>
+<div class="paragraph">
+<p>Calendar suites may have subscriptions to the system aliases.
+Typically, those subscriptions have the same name as the
+system alias. This added level of indirection helps to ensure
+consistency in the categorisation.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="workflow">2.4. Workflow Support</h3>
+<div class="paragraph">
+<p>Workflow support is enabled by a system property: &#8230;&#8203;</p>
+</div>
+<div class="sect3">
+<h4 id="_approver_users">2.4.1. Approver users</h4>
+<div class="paragraph">
+<p>An approver user is an admin user with approval rights. These may be explicitly added to the user as an <strong>approver</strong> role (see &#8230;&#8203;).
+=== Subscribing to a feed for public calendars.
+==== Data format
+The simplest data format is standard RFC5545 ics. For greater efficiency the
+service providing the data should set the Last-Modified or Etag header field
+when the data changes. This will allow the synch engine to skip a
+download for unchanged data.</p>
+</div>
+<div class="paragraph">
+<p><strong>Date/time format:</strong> Times <strong>should</strong> beprovided as local times with a
+timezone - for example</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>DTSTART;TZID=America/New_York:20230330T200000</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Note that while the standard specifies that a VTIMEZONE component is
+required for all referenced timezones, this can be ignored. Bedework
+will use its own set of timezone definitions.</p>
+</div>
+<div class="paragraph">
+<p><strong>UID:</strong> This <strong>must</strong> be unique and unchanging for each event. It is the
+primary key to an event - and all its instances if recurring.</p>
+</div>
+<div class="paragraph">
+<p><strong>Images:</strong> Images can be added to the feed and this will allow their
+display on the main web interface. Specify an x-property as below:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>X-BEDEWORK-IMAGE;ALTREP=A title:https://example.edu/sites/default/files/images/fall2022_fun.png</pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Categories:</strong> You probably want the incoming events to all be flagged
+with a specific category or categories. This can be useful for
+filtering.It makes it easier to include the calendar collections
+imported by the sync engine. Before carrying out the following
+steps ensure these categories are created.</p>
+</div>
+<div class="paragraph">
+<p>For public events there are a few more options available when subscribing.</p>
+</div>
+<div class="paragraph">
+<p><strong>Process Locations and Contacts:</strong> This causes locations and contacts to be moved into x-properties <strong>"X-BEDEWORK-LOCATION"</strong> and <strong>"X-BEDEWORK-CONTACT"</strong>. The receiving end (bedework) may carry out further actions to validate the location or contact and as a result may set a preexisting location or contact in the event. The x-property is always available for display but this process allows the system to validate the location/contact.</p>
+</div>
+<div class="paragraph">
+<p><strong>Process categories:</strong> This does the same for categories.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If you don&#8217;t select those options then categories, contacts and locations will be created in bedework. This is probably not what is wanted as these are uncurated.</p>
+</div>
+<div class="paragraph">
+<p>By setting the <strong>Process&#8230;&#8203;.</strong> flag you ensure that such locations and categories don&#8217;t end up in the database.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>Suppress deletion of events?</strong> This means that if events disappear from the feed they will stay in the database. This effectively turns the feed into a change feed and can significantly reduce the size of the data. It does mean that events that MUST be deleted will require help from an administrator with sufficient privileges.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_creating_a_public_subscription">2.4.2. Creating a public subscription</h4>
+<div class="paragraph">
+<p>As a super user</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Switch to the System tab and select "Manage calendars and folders".</p>
+</li>
+<li>
+<p>Open up "public" and click the "+" on the cals folder.</p>
+</li>
+<li>
+<p>Set the name - e.g "Athletics"</p>
+</li>
+<li>
+<p>Check off categories for filtering</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Click on "show/hide categories used for filtering"</p>
+</li>
+<li>
+<p>Scroll down and select a previously created category or categories</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Check off any categories you want applied on input -</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Click on "show/hide categories for auto-tagging on input"</p>
+</li>
+<li>
+<p>Scroll down and select a previously created category or categories</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Mark as a subscription</p>
+</li>
+<li>
+<p>Set the URL in the URl field</p>
+</li>
+<li>
+<p>Set an id/password if necessary</p>
+</li>
+<li>
+<p>Select the "Process Locations and Contacts" and "Process Categories" checkboxes if desired (probably so)</p>
+</li>
+<li>
+<p>Set the location key field name for mapping locations</p>
+</li>
+<li>
+<p>Set the refresh rate in minutes</p>
+</li>
+<li>
+<p>Save</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_mapping_locations">2.4.3. Mapping Locations</h4>
+<div class="paragraph">
+<p>Locations created and stored within bedework are broken out into a number of fields. Out of these the following are used to create a combined address value which is used for export and import mapping:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Street address</p>
+</li>
+<li>
+<p>Room</p>
+</li>
+<li>
+<p>City</p>
+</li>
+<li>
+<p>State</p>
+</li>
+<li>
+<p>zip/postcode</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>These values are separated by a comma and a space. Missing values are skipped.</p>
+</div>
+<div class="paragraph">
+<p>The update process matches the value of the supplied LOCATION property against that combined value.</p>
+</div>
+<div class="paragraph">
+<p>If there is an EXACT match then the bedework location will be attached to the syncronized event. Otherwise, the location will be left in an "X-BEDEWORK-LOCATION"
+x-property. Feeds and the front end display will normally display the x-property as the location for the event.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_mapping_contacts">2.4.4. Mapping contacts</h4>
+<div class="paragraph">
+<p>Contacts are relatively simple and have a single value.
+If this value matches exactly a defined bedework contact
+it will be set as the contact value. In all cases an
+x-property "X-BEDEWORK-CONTACT" will be created</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_mapping_categories">2.4.5. Mapping categories</h4>
+<div class="paragraph">
+<p>An equivalent process takes place with categories though again, the mapping is much simpler. Categories only have a single value. An exact match in the imported event will cause the bedework category to be applied.</p>
+</div>
+<div class="paragraph">
+<p>Incoming categories will be placed in "X-BEDEWORK-CATEGORIES" properties.</p>
+</div>
+<div class="paragraph">
+<p>The use of bedework categories is important for much of the front-end filtering of events as this is driven primarily by categories.</p>
+</div>
+<div class="paragraph">
+<p>As an example if we have the alias structure<br>
+<code>performances/comedy</code><br>
+and comedy is tagged with the category <strong>comedy</strong> and performances with the category <strong>performances</strong> then the imported event needs both categories.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_recurring_events">2.4.6. Recurring events</h4>
+<div class="paragraph">
+<p>These present some new issues for the feed.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_examples">2.4.7. Examples</h4>
+
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_event_registration">3. Event Registration</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="public-events-registration">3.1. Public Events Registration</h3>
+<div class="paragraph">
+<p>Bedework supports a public events registration system that allows authenticated users to register for events. Users may view and modify their registrations, such as unregistering or changing the number of tickets they&#8217;ve requested. When registration is full, users may choose to be placed on a waiting list. Users on waiting lists will automatically be moved up in the queue if space becomes available.</p>
+</div>
+<div class="paragraph">
+<p>Full documentation is available at <a href="https://bedework.github.io/bw-event-registration/">github pages for the event registration project</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Last updated 2026-04-06 23:37:29 -0400
+</div>
+</div>
+<script src="./tocbot-3.0.2/tocbot.js"></script>
+<script>
+  /* Tocbot dynamic TOC, works with tocbot 3.0.2 */
+  /* Source: https://github.com/asciidoctor/asciidoctor/issues/699#issuecomment-321066006 */
+  var oldtoc = document.getElementById('toctitle').nextElementSibling;
+  var newtoc = document.createElement('div');
+  newtoc.setAttribute('id', 'tocbot');
+  newtoc.setAttribute('class', 'js-toc');
+  oldtoc.parentNode.replaceChild(newtoc, oldtoc);
+  tocbot.init({ contentSelector: '#content',
+    headingSelector: 'h1, h2, h3, h4, h5',
+    smoothScroll: false });
+  var handleTocOnResize = function() {
+    var width = window.innerWidth
+        || document.documentElement.clientWidth
+        || document.body.clientWidth;
+    if (width < 768) {
+      tocbot.refresh({ contentSelector: '#content',
+        headingSelector: 'h1, h2, h3, h4, h5',
+        collapseDepth: 6,
+        activeLinkClass: 'ignoreactive',
+        throttleTimeout: 1000,
+        smoothScroll: false });
+    }
+    else {
+      tocbot.refresh({ contentSelector: '#content',
+        headingSelector: 'h1, h2, h3, h4, h5',
+        smoothScroll: false });
+    }
+  };
+  window.addEventListener('resize', handleTocOnResize);
+  handleTocOnResize();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+== Managing Bedework Public Events
+
+The Bedework administrative client allows authorized users to add
+and update public events.
+
+If you have not been given such a role, or assigned to an administrative group you will be unable to create or manage events.

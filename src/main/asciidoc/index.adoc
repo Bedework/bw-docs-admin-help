@@ -1,0 +1,36 @@
+= Bedework Calendar System Administration
+:title: Bedework Calendar System Administration
+:safe-mode-unsafe:
+:docinfo: shared
+:docinfodir: ./docinfo
+:docinfo2:
+:scriptsdir: ./tocbot-3.0.2
+:imagesdir: ./resources/
+:toc: left
+:toclevels: 4
+:sectnumlevels: 4
+//
+:events-dir: events/
+:event-registration-dir: event-registration/
+:super-user-dir: super-user/
+//
+:sectnums!:
+
+include::introduction.adoc[]
+
+:sectnums:
+
+== Adding/updating events
+
+include::{events-dir}/add-update-events.adoc[]
+
+== Superuser functions
+include::{super-user-dir}authusers.adoc[]
+include::{super-user-dir}addTopicalArea.adoc[]
+include::{super-user-dir}aliasStructureOverview.adoc[]
+include::workflow.adoc[]
+include::subscriptions.adoc[]
+
+== Event Registration
+include::{event-registration-dir}eventRegistration.adoc[]
+
